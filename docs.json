@@ -1,122 +1,153 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "uv",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#DE66F0"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/astral-sh/uv"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/astral-sh/uv"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/projects",
+              "concepts/python-versions",
+              "concepts/dependencies",
+              "concepts/workspaces",
+              "concepts/cache"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "guides/projects",
+              "guides/scripts",
+              "guides/tools",
+              "guides/python-management",
+              "guides/packaging",
+              "guides/pip-interface"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Integrations",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "integrations/docker",
+              "integrations/github-actions",
+              "integrations/gitlab-ci",
+              "integrations/pre-commit",
+              "integrations/jupyter"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/files",
+              "configuration/indexes",
+              "configuration/authentication",
+              "configuration/environment-variables"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "CLI Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
-              "api-reference/introduction"
+              "cli/overview"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Project Commands",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "cli/init",
+              "cli/add",
+              "cli/remove",
+              "cli/sync",
+              "cli/lock",
+              "cli/run",
+              "cli/tree"
+            ]
+          },
+          {
+            "group": "Python Management",
+            "pages": [
+              "cli/python-install",
+              "cli/python-list",
+              "cli/python-find",
+              "cli/python-pin",
+              "cli/python-uninstall"
+            ]
+          },
+          {
+            "group": "Tool Commands",
+            "pages": [
+              "cli/tool-run",
+              "cli/tool-install",
+              "cli/tool-list",
+              "cli/tool-uninstall",
+              "cli/tool-update-shell"
+            ]
+          },
+          {
+            "group": "Pip Interface",
+            "pages": [
+              "cli/pip-install",
+              "cli/pip-compile",
+              "cli/pip-sync",
+              "cli/pip-freeze",
+              "cli/pip-list",
+              "cli/pip-show",
+              "cli/pip-uninstall"
+            ]
+          },
+          {
+            "group": "Build & Publish",
+            "pages": [
+              "cli/build",
+              "cli/publish"
+            ]
+          },
+          {
+            "group": "Environment",
+            "pages": [
+              "cli/venv"
+            ]
+          },
+          {
+            "group": "Cache & Maintenance",
+            "pages": [
+              "cli/cache-clean",
+              "cli/cache-prune",
+              "cli/cache-dir",
+              "cli/self-update"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

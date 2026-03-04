@@ -1,80 +1,254 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get started with uv in minutes - from installation to your first working Python project"
 ---
 
-## Get started in three steps
+uv is an extremely fast Python package and project manager. This guide will get you from installation to running your first project in minutes.
 
-Get your documentation site running locally and make your first customization.
+## Install uv
 
-### Step 1: Set up your local environment
+<CodeGroup>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+```bash macOS and Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-### Step 2: Deploy your changes
+```powershell Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+```bash pip
+pip install uv
+```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+```bash pipx
+pipx install uv
+```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+</CodeGroup>
 
-### Step 3: Go live
+Verify the installation:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+```bash
+uv --version
+```
+
+<Tip>
+  If installed via the standalone installer, you can update uv with `uv self update`
+</Tip>
+
+## Create your first project
+
+<Steps>
+
+<Step title="Initialize a new project">
+
+Create a new Python project with `uv init`:
+
+```console
+$ uv init example
+Initialized project `example` at `/home/user/example`
+```
+
+This creates a project structure with:
+- `pyproject.toml` - Project metadata and dependencies
+- `.python-version` - Python version pin
+- `main.py` - Sample Python file
+- `README.md` - Project documentation
+
+</Step>
+
+<Step title="Add a dependency">
+
+Navigate to your project and add a package:
+
+```console
+$ cd example
+
+$ uv add ruff
+Creating virtual environment at: .venv
+Resolved 2 packages in 170ms
+   Built example @ file:///home/user/example
+Prepared 2 packages in 627ms
+Installed 2 packages in 1ms
+ + example==0.1.0 (from file:///home/user/example)
+ + ruff==0.5.0
+```
+
+uv automatically:
+- Creates a virtual environment (`.venv`)
+- Updates `pyproject.toml` with the dependency
+- Generates a lockfile (`uv.lock`)
+- Installs the package
+
+</Step>
+
+<Step title="Run a command">
+
+Execute commands in your project environment with `uv run`:
+
+```console
+$ uv run ruff check
+All checks passed!
+```
+
+Run your Python script:
+
+```console
+$ uv run main.py
+Hello from example!
+```
+
+</Step>
+
+</Steps>
+
+## Working with dependencies
+
+### Lock and sync workflow
+
+Generate or update the lockfile without installing:
+
+```console
+$ uv lock
+Resolved 2 packages in 0.33ms
+```
+
+Sync your environment with the lockfile:
+
+```console
+$ uv sync
+Resolved 2 packages in 0.70ms
+Audited 1 package in 0.02ms
+```
+
+<Tip>
+  `uv run` automatically syncs before running, so you don't need to manually run `uv sync` in most cases
+</Tip>
+
+### Add dependencies with version constraints
+
+```console
+# Specific version
+$ uv add 'requests==2.31.0'
+
+# Version range
+$ uv add 'requests>=2.30.0,<3.0.0'
+
+# Git dependency
+$ uv add git+https://github.com/psf/requests
+```
+
+### Remove dependencies
+
+```console
+$ uv remove requests
+```
+
+## Manage Python versions
+
+uv can install and manage Python versions for you.
+
+### Install Python
+
+```console
+$ uv python install 3.12 3.13 3.14
+Installed 3 versions in 972ms
+ + cpython-3.12.12-macos-aarch64-none (python3.12)
+ + cpython-3.13.9-macos-aarch64-none (python3.13)
+ + cpython-3.14.0-macos-aarch64-none (python3.14)
+```
+
+### Use a specific Python version
+
+Pin your project to a specific Python version:
+
+```console
+$ uv python pin 3.11
+Pinned `.python-version` to `3.11`
+```
+
+Create a virtual environment with a specific Python version:
+
+```console
+$ uv venv --python 3.12.0
+Using Python 3.12.0
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+```
+
+### View installed Python versions
+
+```console
+$ uv python list
+```
+
+## Run tools with uvx
+
+Execute Python tools without installing them using `uvx` (an alias for `uv tool run`):
+
+```console
+$ uvx pycowsay 'hello world!'
+Resolved 1 package in 167ms
+Installed 1 package in 9ms
+ + pycowsay==0.0.0.2
+  """
+
+  ------------
+< hello world! >
+  ------------
+   \   ^__^
+    \  (oo)\_______
+       (__)\       )\/\
+           ||----w |
+           ||     ||
+```
+
+Run a specific version of a tool:
+
+```console
+$ uvx ruff@0.3.0 check
+```
+
+### Install tools globally
+
+For tools you use frequently, install them to make them available system-wide:
+
+```console
+$ uv tool install ruff
+Resolved 1 package in 6ms
+Installed 1 package in 2ms
+ + ruff==0.5.0
+Installed 1 executable: ruff
+
+$ ruff --version
+ruff 0.5.0
+```
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
+Now that you have uv set up, explore more capabilities:
 
 <CardGroup cols={2}>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
+<Card title="Working on Projects" icon="folder-open" href="/guides/projects">
+  Learn about project structure, managing dependencies, and building distributions
 </Card>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
+<Card title="Running Scripts" icon="file-code" href="/guides/scripts">
+  Execute single-file scripts with inline dependency declarations
 </Card>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
+<Card title="Python Installation" icon="snake" href="/guides/install-python">
+  Deep dive into installing and managing Python versions
 </Card>
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
+<Card title="Using Tools" icon="wrench" href="/guides/tools">
+  Master tool installation and management with uv and uvx
 </Card>
 
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+<Tip>
+  **New to Python packaging?** Check out our [concepts guide](/concepts/projects) to understand how uv manages projects, dependencies, and environments.
+</Tip>
