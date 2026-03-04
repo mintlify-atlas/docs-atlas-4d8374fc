@@ -1,0 +1,180 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "uv",
+  "projectDescription": "An extremely fast Python package and project manager, written in Rust.",
+  "theme": "aspen",
+  "primaryColor": "#DE66F0",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/projects",
+              "concepts/python-versions",
+              "concepts/dependencies",
+              "concepts/workspaces",
+              "concepts/cache"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/projects",
+              "guides/scripts",
+              "guides/tools",
+              "guides/python-management",
+              "guides/packaging",
+              "guides/pip-interface"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/docker",
+              "integrations/github-actions",
+              "integrations/gitlab-ci",
+              "integrations/pre-commit",
+              "integrations/jupyter"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/files",
+              "configuration/indexes",
+              "configuration/authentication",
+              "configuration/environment-variables"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "cli/overview"
+            ]
+          },
+          {
+            "group": "Project Commands",
+            "pages": [
+              "cli/init",
+              "cli/add",
+              "cli/remove",
+              "cli/sync",
+              "cli/lock",
+              "cli/run",
+              "cli/tree"
+            ]
+          },
+          {
+            "group": "Python Management",
+            "pages": [
+              "cli/python-install",
+              "cli/python-list",
+              "cli/python-find",
+              "cli/python-pin",
+              "cli/python-uninstall"
+            ]
+          },
+          {
+            "group": "Tool Commands",
+            "pages": [
+              "cli/tool-run",
+              "cli/tool-install",
+              "cli/tool-list",
+              "cli/tool-uninstall",
+              "cli/tool-update-shell"
+            ]
+          },
+          {
+            "group": "Pip Interface",
+            "pages": [
+              "cli/pip-install",
+              "cli/pip-compile",
+              "cli/pip-sync",
+              "cli/pip-freeze",
+              "cli/pip-list",
+              "cli/pip-show",
+              "cli/pip-uninstall"
+            ]
+          },
+          {
+            "group": "Build & Publish",
+            "pages": [
+              "cli/build",
+              "cli/publish"
+            ]
+          },
+          {
+            "group": "Environment",
+            "pages": [
+              "cli/venv"
+            ]
+          },
+          {
+            "group": "Cache & Maintenance",
+            "pages": [
+              "cli/cache-clean",
+              "cli/cache-prune",
+              "cli/cache-dir",
+              "cli/self-update"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "10-100x faster than pip with Rust-based implementation",
+    "Universal dependency resolution with cross-platform lockfiles",
+    "Integrated Python version management and installation",
+    "Project management with workspace support",
+    "Drop-in pip replacement with extended capabilities",
+    "Tool execution and installation (pipx alternative)",
+    "Single-file script dependency management",
+    "Global cache for efficient disk usage",
+    "Building and publishing packages"
+  ],
+  "publicApiSurface": [
+    "uv init - Create a new project",
+    "uv add - Add dependencies",
+    "uv remove - Remove dependencies",
+    "uv sync - Sync environment with lockfile",
+    "uv lock - Update lockfile",
+    "uv run - Run commands or scripts",
+    "uv tree - Display dependency tree",
+    "uv python install - Install Python versions",
+    "uv python list - List Python installations",
+    "uv python find - Find Python executable",
+    "uv python pin - Pin project Python version",
+    "uv tool run / uvx - Run tool in ephemeral environment",
+    "uv tool install - Install tool globally",
+    "uv tool list - List installed tools",
+    "uv pip install - Install packages",
+    "uv pip compile - Generate requirements.txt",
+    "uv pip sync - Sync environment from requirements",
+    "uv pip freeze - List installed packages",
+    "uv pip list - List installed packages with details",
+    "uv venv - Create virtual environment",
+    "uv build - Build distribution archives",
+    "uv publish - Upload to package index",
+    "uv cache clean - Clear cache",
+    "uv self update - Update uv"
+  ]
+}
